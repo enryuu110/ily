@@ -1,0 +1,114 @@
+/* ===== BACKGROUND BUNGA ===== */
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: "Poppins", sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* gradasi + motif bunga tipis */
+    background:
+        url("https://www.transparenttextures.com/patterns/flowers.png"),
+        linear-gradient(135deg, #66a2eb, #edaefb);
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    position: relative;
+    background: rgba(243, 240, 241, 0.25);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 40px rgba(16, 112, 164, 0.4);
+    border-radius: 20px;
+    padding: 40px 30px;
+    max-width: 600px;
+    width: 100%;
+    color: white;
+    overflow: hidden;
+}
+
+.container img {
+    display: block;
+    width: 100%;
+    max-width: 320px;      /* batas maksimal biar gak kegedean */
+    height: auto;          /* menjaga rasio gambar */
+    margin: 0 auto 20px;   /* center + jarak bawah */
+    border-radius: 15px;   /* biar estetik */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+
+/* ===== BUNGA DI DALAM CONTAINER ===== */
+.container::before,
+.container::after {
+    content: "";
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    background: url("https://pngimg.com/uploads/rose/rose_PNG667.png") no-repeat center/contain;
+    opacity: 0.25;
+}
+
+/* bunga kiri atas */
+.container::before {
+    top: -20px;
+    left: -20px;
+}
+
+/* bunga kanan bawah */
+.container::after {
+    bottom: -20px;
+    right: -20px;
+}
+
+/* ===== TEKS ===== */
+h2 {
+    text-align: center;
+    font-size: 2.3rem;
+    margin-bottom: 20px;
+}
+
+p {
+    text-align: justify;
+    line-height: 1.7;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+/* ===== RESPONSIVE HP ===== */
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+        align-items: flex-start;
+    }
+
+    .container {
+        padding: 25px 20px;
+        border-radius: 16px;
+    }
+
+     .container img {
+        max-width: 220px;  /* diperkecil di HP */
+        margin-bottom: 15px;
+    }
+
+    h2 {
+        font-size: 1.6rem;
+    }
+
+    p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        text-align: left;
+    }
+
+    /* bunga diperkecil di HP */
+    .container::before,
+    .container::after {
+        width: 80px;
+        height: 80px;
+        opacity: 0.2;
+    }
+}
